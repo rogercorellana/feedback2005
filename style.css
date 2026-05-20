@@ -1,0 +1,144 @@
+/* =========================================
+   RESETEO Y CONTENEDOR PRINCIPAL
+   ========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    background-color: #050505; 
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; font-family: 'Montserrat', sans-serif; 
+    overflow: hidden; 
+}
+
+/* =========================================
+   ESTILO DE LAS DIAPOSITIVAS Y FONDO
+   ========================================= */
+.slide {
+    width: 1280px; height: 720px;
+    background-color: #000;
+    border: 4px solid transparent; border-radius: 20px;
+    position: absolute; display: none; 
+    flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 60px; opacity: 0;
+    transition: opacity 0.8s ease-in-out; 
+    animation: borderGlow 12s infinite; 
+    overflow: hidden;
+}
+.slide.active { display: flex; opacity: 1; }
+.slide::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(-45deg, #4a0404, #262626, #0e3042, #4a0404);
+    background-size: 400% 400%; z-index: 0; animation: bgShift 18s ease infinite;
+}
+.slide::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+    background-size: 20px 20px; z-index: 1; animation: moveBackground 40s linear infinite;
+}
+.content { position: relative; z-index: 2; width: 100%; }
+
+/* Animaciones Generales */
+@keyframes bgShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes borderGlow {
+    0% { border-color: #dc2626; box-shadow: 0 0 50px rgba(220, 38, 38, 0.25), inset 0 0 30px rgba(220, 38, 38, 0.15); }
+    33% { border-color: #ffffff; box-shadow: 0 0 50px rgba(255, 255, 255, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.15); }
+    66% { border-color: #bae6fd; box-shadow: 0 0 50px rgba(186, 230, 253, 0.25), inset 0 0 30px rgba(186, 230, 253, 0.15); }
+    100% { border-color: #dc2626; box-shadow: 0 0 50px rgba(220, 38, 38, 0.25), inset 0 0 30px rgba(220, 38, 38, 0.15); }
+}
+@keyframes textGlowCycle {
+    0% { color: #ef4444; text-shadow: 4px 4px 0px #7f1d1d, 8px 8px 0px #000; }
+    33% { color: #ffffff; text-shadow: 4px 4px 0px #64748b, 8px 8px 0px #000; }
+    66% { color: #bae6fd; text-shadow: 4px 4px 0px #0284c7, 8px 8px 0px #000; }
+    100% { color: #ef4444; text-shadow: 4px 4px 0px #7f1d1d, 8px 8px 0px #000; }
+}
+@keyframes highlightCycle { 0% { color: #ef4444; } 33% { color: #ffffff; } 66% { color: #bae6fd; } 100% { color: #ef4444; } }
+
+.visual-sound, h2, p { opacity: 0; }
+@keyframes comicBounceIn {
+    0% { transform: scale(0) rotate(calc(var(--rot) - 20deg)); opacity: 0; }
+    60% { transform: scale(1.05) rotate(calc(var(--rot) + 5deg)); opacity: 1; }
+    100% { transform: scale(1) rotate(var(--rot)); opacity: 1; }
+}
+@keyframes slideUpFade { 0% { transform: translateY(30px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes moveBackground { 0% { background-position: 0 0; } 100% { background-position: -100px -100px; } }
+
+/* Tiempos Diapositivas */
+.slide.active .visual-sound { --rot: -2deg; animation: comicBounceIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards, textGlowCycle 12s infinite; }
+.slide.active h2 { animation: slideUpFade 1.2s ease-out 1.2s forwards; }
+.slide.active p { animation: slideUpFade 1.2s ease-out 1.5s forwards; }
+
+#slide-2.active .title-sound { --rot: 0deg; animation: comicBounceIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards, textGlowCycle 12s infinite; }
+#slide-2.active p:nth-of-type(1) { animation: slideUpFade 1.2s ease-out 1.5s forwards; }
+#slide-2.active p:nth-of-type(2) { animation: slideUpFade 1.2s ease-out 4.0s forwards; }
+#slide-2.active p:nth-of-type(3) { animation: slideUpFade 1.2s ease-out 6.5s forwards; }
+
+.visual-sound, .title-sound { font-family: 'Bangers', cursive; font-size: 160px; letter-spacing: 5px; margin-bottom: 20px; line-height: 1; }
+.title-sound { font-size: 100px; margin-bottom: 40px; }
+h2 { font-size: 45px; color: #f8fafc; text-transform: uppercase; font-weight: 900; margin-bottom: 10px; letter-spacing: 2px; }
+p { font-size: 32px; color: #e2e8f0; line-height: 1.5; max-width: 900px; margin: 0 auto 30px auto; }
+.highlight, .highlight-warm { font-weight: 900; animation: highlightCycle 12s infinite; }
+.final-text { margin-top: 50px; font-size: 38px; font-weight: 900; color: #fff; }
+
+/* =========================================
+   ESTILOS DEL MINI-JUEGO (CON OBSTÁCULOS)
+   ========================================= */
+#game-container {
+    width: 100%; height: 400px;
+    position: relative; margin-top: 20px;
+    border: 4px dashed rgba(255,255,255,0.3); border-radius: 15px;
+    background: rgba(0, 0, 0, 0.5); overflow: hidden; opacity: 0;
+    animation: slideUpFade 1.2s ease-out 2.0s forwards; 
+}
+
+#ground {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 30px;
+    background: #1e293b; border-top: 4px solid #475569; z-index: 9;
+}
+
+/* El nuevo personaje Astronauta */
+#player {
+    position: absolute; bottom: 30px; left: 20px;
+    width: 50px; height: 50px; z-index: 10;
+    display: flex; justify-content: center; align-items: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+#sprite {
+    font-size: 55px;
+    filter: drop-shadow(0px 8px 5px rgba(0,0,0,0.6));
+    /* Animación para que parezca que flota suavemente */
+    animation: floatCharacter 2s infinite alternate ease-in-out;
+}
+
+@keyframes floatCharacter {
+    0% { transform: translateY(0px) scaleX(var(--facing, 1)); }
+    100% { transform: translateY(-8px) scaleX(var(--facing, 1)); }
+}
+
+.collectible {
+    position: absolute; font-family: 'Bangers', cursive; font-size: 24px;
+    padding: 5px 15px; border-radius: 8px; border: 3px solid #000;
+    box-shadow: 4px 4px 0px #000; z-index: 5;
+    background: #fff; color: #000;
+    transition: opacity 0.3s, transform 0.4s;
+    animation: floatItem 3s infinite ease-in-out;
+}
+.collectible.collected { opacity: 0; transform: translateY(-80px) scale(1.5); pointer-events: none; }
+
+/* Barreras Láser */
+.barrier {
+    position: absolute;
+    bottom: 30px;
+    width: 8px;
+    height: 370px;
+    border-radius: 4px;
+    z-index: 8;
+    transition: all 0.5s ease-in-out;
+}
+.barrier.open {
+    height: 0;
+    opacity: 0;
+    box-shadow: none !important;
+}
+
+#door { position: absolute; bottom: 30px; font-size: 80px; line-height: 1; z-index: 5; animation: floatItem 2s infinite ease-in-out; }
+@keyframes floatItem { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }

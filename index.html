@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Roger - Mitrol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="slide active" id="slide-1">
+        <div class="content">
+            <div class="visual-sound" style="font-size: 100px; margin-bottom: 0;">¿CÓMO FUERON ESTOS PRIMEROS MESES EN MITROL?</div>
+            <h2 style="margin-bottom: 20px;">Mis primeros 90 días en Mitrol...</h2>
+            
+            <p style="font-size: 20px; color: #bae6fd; font-weight: bold; animation: none;">
+                🕹️ Desbloquea las barreras absorbiendo los valores. Usa ⬅️ ➡️ para moverte, ⬆️ para saltar.
+            </p>
+
+            <div id="game-container">
+                <div id="player"><span id="sprite">🧑‍🚀</span></div>
+                
+                <div class="collectible" data-unlocks="barrier1" style="left: 60px; bottom: 80px;">#CULTURA MITROL</div>
+                <div class="barrier" id="barrier1" style="left: 240px; background: #ef4444; box-shadow: 0 0 15px #ef4444;"></div>
+
+                <div class="collectible" data-unlocks="barrier2" style="left: 280px; bottom: 180px;">#EQUIPO</div>
+                <div class="barrier" id="barrier2" style="left: 450px; background: #3b82f6; box-shadow: 0 0 15px #3b82f6;"></div>
+
+                <div class="collectible" data-unlocks="barrier3" style="left: 490px; bottom: 100px;">#CONEXIÓN</div>
+                <div class="barrier" id="barrier3" style="left: 670px; background: #10b981; box-shadow: 0 0 15px #10b981;"></div>
+
+                <div class="collectible" data-unlocks="barrier4" style="left: 710px; bottom: 200px;">#CRECIMIENTO</div>
+                <div class="barrier" id="barrier4" style="left: 890px; background: #8b5cf6; box-shadow: 0 0 15px #8b5cf6;"></div>
+
+                <div class="collectible" data-unlocks="barrier5" style="left: 920px; bottom: 120px;">#ADRENALINA</div>
+                <div class="barrier" id="barrier5" style="left: 1080px; background: #f59e0b; box-shadow: 0 0 15px #f59e0b;"></div>
+                
+                <div id="door" style="left: 1100px;">🚪</div>
+                
+                <div id="ground"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-2">
+        <div class="content">
+            <div class="visual-sound title-sound">MITROL</div>
+            
+            <p>La tecnología es genial, pero me quedo con <span class="highlight-warm">la calidad humana</span> de este lugar.</p>
+            
+            <p>Desde las clases tecnicas, hasta el apoyo incondicional en el día a día trabajando a la par del equipo.</p>
+            
+            <p class="final-text">
+                No solo entré a una empresa, <span class="highlight">entré a un equipazo con grandes capacidades de crecimiento</span>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
